@@ -181,7 +181,7 @@ test('メニュー検索: week{N} → block{B} → load{W} → load、回復週�
   assert.match(titleOn('2027-05-18')[1], /4×6分/);
   assert.match(titleOn('2027-05-13')[1], /1×45分/);
   assert.match(titleOn('2027-06-24')[1], /1×60分/);
-  assert.match(titleOn('2027-05-15')[1], /レースシミュレーション/);
+  assert.match(titleOn('2027-05-22')[1], /レースシミュレーション/); // 5/15 は合宿明けのチェックTT
 });
 
 test('menus.json: 全期の負荷週・回復週で火木土のキーセッションが定義されている', () => {
@@ -349,7 +349,7 @@ test('menus.json: 火曜・木曜のメニューはすべて 1時間15分以内(
   for (const phase of menus.phases) {
     for (const [key, days] of Object.entries(phase.templates)) {
       for (const day of ['tue', 'wed', 'thu']) {
-        if (!days[day]) continue;
+        if (!days[day] || /合宿/.test(days[day].title)) continue; // 合宿中は外で長く走る
         const r = Calc.resolveMenu(days[day], 300, 60);
         const limit = day === 'wed' ? 90 : 75;
         assert.ok(r.totalSec <= limit * 60, `${phase.name} ${key} ${day} ${days[day].title}: ${Calc.formatDuration(r.totalSec)}`);
@@ -382,7 +382,12 @@ test('menus.json: テスト・チェックポイントの日(計画の日程ど�
   assert.match(kindOn('2026-11-19'), /^test:20分テスト/);      // 木曜にローラーで
   assert.match(kindOn('2026-11-21'), /^z2:フリーライド/);     // 3連休はメニューなし
   assert.match(kindOn('2027-02-13'), /^test:20分テスト.*FTP 315W・体重 60kg/);
-  assert.match(kindOn('2027-05-08'), /^test:実坂TT 40分以上.*FTP 330W・体重 58kg/);
+  assert.match(kindOn('2027-05-15'), /^test:実坂TT 40分以上.*FTP 330W・体重 58kg/); // GW合宿明け
+  assert.match(kindOn('2027-05-08'), /^z2:/);
+  // GW合宿 5/1〜5/5
+  for (const date of ['2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05']) {
+    assert.match(kindOn(date), /GW合宿/, date);
+  }
   assert.match(kindOn('2027-06-19'), /^test:地元峠TT 55分前後/);
   assert.match(kindOn('2027-07-17'), /^test:地元峠TT.*FTP 340W前後/);
   assert.match(kindOn('2027-07-24'), /^race:乗鞍試走/);

@@ -47,8 +47,8 @@ test('menus.json の全メニュー: テキストの合計時間がアプリ表�
 
 test('予定の作成: シーズン全体で休養日を除く日が登録され、日付で上書きできるIDを持つ', () => {
   const events = Intervals.buildEvents(menus, Calc.parseDate('2026-11-01'), Calc.parseDate('2027-09-30'));
-  // 42週 × 5日(月・金は休養)
-  assert.equal(events.length, 42 * 5);
+  // 42週 × 5日(月・金は休養) + GW合宿の月曜(5/3)
+  assert.equal(events.length, 42 * 5 + 1);
   assert.equal(events[0].start_date_local, '2026-11-10T00:00:00');
   assert.equal(events[0].external_id, 'ttftp-2026-11-10');
   assert.equal(events[0].category, 'WORKOUT');

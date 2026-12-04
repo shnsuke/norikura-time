@@ -49,11 +49,13 @@
 
   /**
    * その日のデッドリフトの予定(%1RM のまま)。無ければ null。
-   * strength.phases[期id].groups から、ブロック番号が合うグループの週(ブロック内の週、ピーク期は期の週)と曜日で探す。
+   * strength.skipDates の日は無し。strength.phases[期id].groups から、ブロック番号が合うグループの週(ブロック内の週、ピーク期は期の週)と曜日で探す。
    */
   function planFor(date, menus) {
     const st = menus.strength;
     if (!st) return null;
+    const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    if ((st.skipDates || []).includes(iso)) return null; // 合宿などで休む日
     const info = Calc.getPhaseAndWeek(date, menus);
     if (info.status !== 'in') return null;
     const ph = st.phases && st.phases[info.phase.id];

@@ -1,0 +1,11 @@
+<workout_file>
+  <author>峠TT FTPプランナー</author>
+  <name>P2 ビルド 12週目 火 GW合宿4日目：Z2 4h（つなぎ）</name>
+  <description>P2 ビルド（閾値とVO2maxの引き上げ、3月から実坂（閾値＋VO2））
+登りでも踏まない。脚を回す日</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="14400" Power="0.6"/>
+  </workout>
+</workout_file>

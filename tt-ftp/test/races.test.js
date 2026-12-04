@@ -43,9 +43,9 @@ test('優先度 B: 3日前からテーパー。休養日は休養のまま', () 
 });
 
 test('休養日(月曜)にもレースを入れられる。近いレースのテーパーが優先', () => {
-  const races = [{ date: '2027-05-03', name: '祝日レース', priority: 'C' }];
-  assert.equal(baseMenu('2027-05-03'), null);
-  assert.equal(menuOn('2027-05-03', races).kind, 'event');
+  const races = [{ date: '2027-05-17', name: '月曜レース', priority: 'C' }];
+  assert.equal(baseMenu('2027-05-17'), null);
+  assert.equal(menuOn('2027-05-17', races).kind, 'event');
   const two = [{ date: '2027-06-13', name: '遠い', priority: 'B' }, { date: '2027-06-12', name: '近い', priority: 'B' }];
   assert.match(menuOn('2027-06-10', two).title, /近いの2日前/);
 });

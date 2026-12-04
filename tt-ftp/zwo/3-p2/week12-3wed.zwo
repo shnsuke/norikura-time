@@ -1,0 +1,11 @@
+<workout_file>
+  <author>峠TT FTPプランナー</author>
+  <name>P2 ビルド 12週目 水 GW合宿5日目：Z2 3h</name>
+  <description>P2 ビルド（閾値とVO2maxの引き上げ、3月から実坂（閾値＋VO2））
+合宿最終日。帰りの移動に合わせて短めでよい</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="10800" Power="0.615"/>
+  </workout>
+</workout_file>

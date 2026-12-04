@@ -1,0 +1,16 @@
+<workout_file>
+  <author>峠TT FTPプランナー</author>
+  <name>P2 ビルド 11週目 土 GW合宿1日目：山岳 5h＋実坂 SST 2×20分</name>
+  <description>P2 ビルド（閾値とVO2maxの引き上げ、3月から実坂（閾値＋VO2））
+GW合宿（5/1〜5/5）。5日で約22h
+合宿中のデッドリフトは無し
+1時間あたり炭水化物 60〜90g。合宿中は減量しない</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="3600" Power="0.65"/>
+    <IntervalsT Repeat="1" OnDuration="1200" OffDuration="900" OnPower="0.905" OffPower="0.55"/>
+    <SteadyState Duration="1200" Power="0.905"/>
+    <SteadyState Duration="11100" Power="0.66"/>
+  </workout>
+</workout_file>

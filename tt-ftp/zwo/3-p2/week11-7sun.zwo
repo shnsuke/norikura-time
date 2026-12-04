@@ -1,0 +1,15 @@
+<workout_file>
+  <author>峠TT FTPプランナー</author>
+  <name>P2 ビルド 11週目 日 GW合宿2日目：山岳 Z2 5.5h＋低ケイデンス</name>
+  <description>P2 ビルド（閾値とVO2maxの引き上げ、3月から実坂（閾値＋VO2））
+強度は上げない。量を積む日
+合宿中のデッドリフトは無し</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="5400" Power="0.65"/>
+    <IntervalsT Repeat="3" OnDuration="480" OffDuration="420" OnPower="0.8" OffPower="0.625"/>
+    <SteadyState Duration="480" Power="0.8"/>
+    <SteadyState Duration="11100" Power="0.65"/>
+  </workout>
+</workout_file>

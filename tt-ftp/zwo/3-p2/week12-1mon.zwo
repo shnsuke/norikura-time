@@ -1,0 +1,14 @@
+<workout_file>
+  <author>峠TT FTPプランナー</author>
+  <name>P2 ビルド 12週目 月 GW合宿3日目：山岳 5h＋実坂 閾値 3×15分</name>
+  <description>P2 ビルド（閾値とVO2maxの引き上げ、3月から実坂（閾値＋VO2））
+合宿の山場。脚が残っていなければ 2×15分で切り上げる</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="3600" Power="0.65"/>
+    <IntervalsT Repeat="2" OnDuration="900" OffDuration="600" OnPower="0.975" OffPower="0.55"/>
+    <SteadyState Duration="900" Power="0.975"/>
+    <SteadyState Duration="10500" Power="0.65"/>
+  </workout>
+</workout_file>

@@ -51,7 +51,7 @@ test('頻度: P0〜P2 と5月中は木・日の週2回、6月から日曜の週1
   const dows = (xs) => [...new Set(xs.map((x) => x.getDay()))].sort();
   for (const [id, weeks] of [['p0', 2], ['p1', 12], ['p2', 12]]) {
     assert.deepEqual(dows(byPhase(id)), [0, 4], id);
-    assert.equal(byPhase(id).length, weeks * 2, id);
+    assert.equal(byPhase(id).length, weeks * 2 - (id === 'p2' ? 2 : 0), id); // P2 は GW合宿の 5/2・5/6 が無し
   }
   const p3 = byPhase('p3');
   assert.deepEqual(dows(p3.filter((x) => x < d('2027-05-31'))), [0, 4]);
@@ -132,4 +132,11 @@ test('その日の時点の1RM: テスト当日はテスト前の値、それ以
   assert.equal(S.current1RM(log, 122.5, '2026-12-06').kg, 125);
   assert.equal(S.current1RM(log, 122.5, '2027-01-10').kg, 127.5);
   assert.equal(S.current1RM(log, 122.5, '2026-11-08').kg, 122.5);
+});
+
+test('strength.skipDates: GW合宿中と合宿明けの木曜はデッドリフト無し', () => {
+  const day = (str) => { const [y, m, dd] = str.split('-').map(Number); return new Date(y, m - 1, dd); };
+  assert.equal(S.planFor(day('2027-05-02'), menus), null);
+  assert.equal(S.planFor(day('2027-05-06'), menus), null);
+  assert.ok(S.planFor(day('2027-05-09'), menus)); // 回復週の日曜は通常どおり
 });
