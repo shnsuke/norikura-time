@@ -275,14 +275,15 @@ test('週の月曜', () => {
   assert.equal(Calc.mondayOf(d('2026-11-08')).getDate(), 2); // 日曜 → その週の月曜
 });
 
-test('体重の計画: 62kg → 2月中旬に60kg → 4月末に58kg → 本番まで維持', () => {
+test('体重の計画: 62kg → 2月中旬に60kg → 本番まで60kgを維持(レース体重 60kg)', () => {
   const plan = Calc.weightPlan(menus, 62);
   assert.deepEqual(plan.map((p) => [p.date.getMonth() + 1, p.date.getDate(), p.kg]),
-    [[11, 9, 62], [11, 22, 62], [2, 14, 60], [4, 30, 58], [5, 9, 58], [8, 1, 58], [8, 29, 58]]);
+    [[11, 9, 62], [11, 22, 62], [2, 14, 60], [5, 9, 60], [8, 1, 60], [8, 29, 60]]);
+  assert.equal(menus.goals.raceWeightKg, 60);
   assert.equal(Calc.targetWeightAt(plan, d('2026-11-15')), 62);
   close(Calc.targetWeightAt(plan, d('2027-01-03')), 61, 1e-9); // P1 のちょうど真ん中
-  assert.equal(Calc.targetWeightAt(plan, d('2027-05-05')), 58); // 4月末に届いたあとは維持
-  assert.equal(Calc.targetWeightAt(plan, d('2027-08-29')), 58);
+  assert.equal(Calc.targetWeightAt(plan, d('2027-05-05')), 60); // 2月中旬に届いたあとは維持
+  assert.equal(Calc.targetWeightAt(plan, d('2027-08-29')), 60);
   // P1 の減量ペースは週 0.15kg 程度
   close((62 - 60) / (Calc.daysBetween(d('2026-11-22'), d('2027-02-14')) / 7), 0.167, 0.01);
 });
@@ -312,11 +313,11 @@ test('体重の注意: 急な減量・維持の時期の減らしすぎ・計画
   // 減量の時期でも、1週間で体重の1%超の減少は注意
   const fast = Calc.weightStats([{ date: d('2026-12-07'), kg: 62 }, { date: d('2026-12-14'), kg: 61.2 }], plan, menus);
   assert.deepEqual(fast.warnings.map((w) => w.code), ['fast-loss']);
-  // 維持の時期(58kg に届いたあとの特異期): 2週で 0.9kg 減 → 注意
-  const keep = Calc.weightStats([{ date: d('2027-05-31'), kg: 58.4 }, { date: d('2027-06-14'), kg: 57.5 }], plan, menus);
+  // 維持の時期(60kg に届いたあと): 2週で 0.9kg 減 → 注意
+  const keep = Calc.weightStats([{ date: d('2027-05-31'), kg: 60.4 }, { date: d('2027-06-14'), kg: 59.5 }], plan, menus);
   assert.deepEqual(keep.warnings.map((w) => w.code), ['maintain-deficit']);
-  // 減量の時期(P2)に同じペースで減っても、維持の注意は出ない
-  const losing = Calc.weightStats([{ date: d('2027-03-01'), kg: 59.9 }, { date: d('2027-03-15'), kg: 59.0 }], plan, menus);
+  // 減量の時期(P1)に同じペースで減っても、維持の注意は出ない
+  const losing = Calc.weightStats([{ date: d('2027-01-04'), kg: 61.0 }, { date: d('2027-01-18'), kg: 60.1 }], plan, menus);
   assert.ok(!losing.warnings.some((w) => w.code === 'maintain-deficit'));
   const behind = Calc.weightStats([{ date: d('2027-03-01'), kg: 61.0 }], plan, menus);
   assert.deepEqual(behind.warnings.map((w) => w.code), ['behind']);
@@ -382,14 +383,14 @@ test('menus.json: テスト・チェックポイントの日(計画の日程ど�
   assert.match(kindOn('2026-11-19'), /^test:20分テスト/);      // 木曜にローラーで
   assert.match(kindOn('2026-11-21'), /^z2:フリーライド/);     // 3連休はメニューなし
   assert.match(kindOn('2027-02-13'), /^test:20分テスト.*FTP 315W・体重 60kg/);
-  assert.match(kindOn('2027-05-15'), /^test:実坂TT 40分以上.*FTP 330W・体重 58kg/); // GW合宿明け
+  assert.match(kindOn('2027-05-15'), /^test:実坂TT 40分以上.*FTP 340W・体重 60kg/); // GW合宿明け
   assert.match(kindOn('2027-05-08'), /^z2:/);
   // GW合宿 5/1〜5/5
   for (const date of ['2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05']) {
     assert.match(kindOn(date), /GW合宿/, date);
   }
   assert.match(kindOn('2027-06-19'), /^test:地元峠TT 55分前後/);
-  assert.match(kindOn('2027-07-17'), /^test:地元峠TT.*FTP 340W前後/);
+  assert.match(kindOn('2027-07-17'), /^test:地元峠TT.*FTP 350W前後/);
   assert.match(kindOn('2027-07-24'), /^race:乗鞍試走/);
   assert.match(kindOn('2027-08-08'), /^test:最終TT/);
   // 回復週の週末はテスト(7/10 と 7/31 は直後に峠TT・最終TTがあるので Z2)
@@ -535,4 +536,16 @@ test('予想タイム: 計画の仮定(高地で一律 −6%)と、目標タイ�
   close((Calc.ftpForClimbTime(55, { ...opts, riderKg: 62 }) - need55) / 4, 5, 1);
   // 一律の仮定は、標高に応じた式(順応なし)より低下が小さい
   assert.ok(r.totalSec < Calc.predictClimb({ riderKg: 58, ftp: 344 }).totalSec);
+});
+
+test('レース体重 60kg: 目標タイムに必要な FTP と、チェックポイントの合格ラインの並び', () => {
+  const opts = { riderKg: menus.goals.raceWeightKg, fixedLossPct: menus.goals.altitudeLossPct };
+  const need55 = Calc.ftpForClimbTime(55, opts);
+  const need5346 = Calc.ftpForClimbTime(Calc.parseTime('53:46'), opts);
+  close(need55, 344, 2);   // 58kg のときは約335W。1kg あたり約4.5W
+  close(need5346, 353, 2);
+  // 合格ラインのFTPは 2/13 → 5/15 → 7/17 と上がり、最後は 55分の必要FTP(約344W)を超える
+  const ftps = menus.goals.checkpoints.map((c) => (c.pass.match(/FTP (\d+)W/) || [])[1]).filter(Boolean).map(Number);
+  assert.deepEqual(ftps, [315, 340, 350]);
+  assert.ok(ftps[ftps.length - 1] > need55);
 });

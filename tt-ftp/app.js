@@ -211,7 +211,7 @@
     const ps = physicsSettings();
     const alt = altSettings();
     const base = { ...ps, ...alt.opts };
-    const raceKg = goals.raceWeightKg || 58;
+    const raceKg = goals.raceWeightKg || 60;
 
     // 目標タイムに必要な FTP(レース体重で)
     let targets = '';
@@ -258,8 +258,8 @@
       ? `<p class="sub">高地で平均 <b>−${fmt(r.altitudeLossPct, 1)}</b>%（${fmt(r.basePowerW)}W → ${fmt(r.powerW)}W）。
          高地の影響が無ければ <b>${C.formatClock(flat.totalSec)}</b>（${C.formatClock(r.totalSec - flat.totalSec)} 速い）</p>`
       : '<p class="sub">高地によるパワー低下は考慮していません。</p>';
-    // 減量計画の目標(60kg・58kg)で試算
-    const whatIf = [60, 58].filter((w) => w < weight - 0.05).map((w) => {
+    // レース体重(goals.raceWeightKg)まで落とした場合の試算
+    const whatIf = [raceKg].filter((w) => w < weight - 0.05).map((w) => {
       const x = C.predictClimb({ ...opts, riderKg: w });
       return `<tr><td>体重 ${w}kg</td><td class="num">${fmt(ftp / w, 2)} W/kg</td><td class="num">${C.formatClock(x.totalSec)}</td>
         <td class="num">${C.formatClock(r.totalSec - x.totalSec)} 短縮</td></tr>`;
